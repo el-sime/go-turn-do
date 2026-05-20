@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug raylib_game (Debug)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "preLaunchTask": "Build Debug",
+      "program": "${workspaceFolder}/build/src/Debug/raylib_game.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/build/src/Debug",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      "name": "Debug raylib_game (Release)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "preLaunchTask": "Build Release",
+      "program": "${workspaceFolder}/build/src/Release/raylib_game.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/build/src/Release",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      "name": "Debug raylib_game (RelWithDebInfo)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "preLaunchTask": "Build RelWithDebInfo",
+      "program": "${workspaceFolder}/build/src/RelWithDebInfo/raylib_game.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/build/src/RelWithDebInfo",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    }
+  ]
+}

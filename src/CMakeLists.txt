@@ -31,6 +31,17 @@ if(APPLE)
 endif()
 
 # misc
-set_target_properties(raylib_game PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+set_target_properties(raylib_game PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/src/$<CONFIG>")
 # set the startup project for the "play" button in MSVC
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT raylib_game)
+
+# Copy resources next to the executable after build
+set(RAYLIB_GAME_RES_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources")
+if(EXISTS ${RAYLIB_GAME_RES_DIR})
+    add_custom_command(TARGET raylib_game POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${RAYLIB_GAME_RES_DIR}"
+            "$<TARGET_FILE_DIR:raylib_game>/resources"
+        COMMENT "Copying resources next to executable"
+    )
+endif()

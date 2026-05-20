@@ -13,7 +13,7 @@ set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_EXTENSIONS ON)
 
 # Set the project name to your project name, my project isn't very descriptive
-project(raylib_game
+project(go_turn_do
         VERSION 0.1.0
         LANGUAGES C CXX)
 
@@ -62,7 +62,7 @@ add_subdirectory(src)
 # If MSVC is being used, and ASAN is enabled, we need to set the debugger environment so that it behaves well with MSVC's debugger, and we
 # can run the target from visual studio
 if(MSVC)
-    get_all_installable_targets(all_targets)
+    get_property(all_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
     message("all_targets=${all_targets}")
     set_target_properties(${all_targets} PROPERTIES VS_DEBUGGER_ENVIRONMENT "PATH=$(VC_ExecutablePath_x64);%PATH%")
 endif()
